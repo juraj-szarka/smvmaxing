@@ -1,6 +1,6 @@
 // --- SUPABASE SETUP ---
 const supabaseUrl = 'https://gdjvyfqljjhnaalqdyny.supabase.co'; // <-- Paste your URL here
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkanZ5ZnFsampobmFhbHFkeW55Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MTMyOTksImV4cCI6MjA5MTk4OTI5OX0.hMaNw-3dLGtO_kRWRI9cwxDHlVeDrh9pvkziUct3zpQ.hMaNw-3dLGtO_kRWRI9cwxDHlVeDrh9pvkziUct3zpQ';    // <-- Paste your Anon Key here
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdkanZ5ZnFsampobmFhbHFkeW55Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY0MTMyOTksImV4cCI6MjA5MTk4OTI5OX0.hMaNw-3dLGtO_kRWRI9cwxDHlVeDrh9pvkziUct3zpQ';    // <-- Paste your Anon Key here
 const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
 
 // Global State
