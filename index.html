@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranker Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Ranker<span>App</span></div>
+        <div class="nav-links">
+            <select id="genderFilter" onchange="changeCategory(this.value)" class="category-select">
+                <option value="all">Everyone</option>
+                <option value="male">Boys Only</option>
+                <option value="female">Girls Only</option>
+            </select>
+            <button onclick="showSection('arena')" class="nav-btn">Vote</button>
+            <button onclick="showSection('leaderboard')" class="nav-btn">Rankings</button>
+            <button onclick="showSection('add-profile-section')" class="nav-btn highlight">Add Person</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main id="arena" class="section">
+            <div id="empty-state" style="display:none;">
+                <h3>Not enough people in this category!</h3>
+                <p>Add at least two people to this category to start voting.</p>
+            </div>
+            
+            <div id="vote-controls" class="arena-grid">
+                <div class="card" id="card-left" onclick="handleVote('left')">
+                    <div class="img-container">
+                        <img id="img-left" src="" alt="Profile Left">
+                    </div>
+                    <h2 id="name-left">Name</h2>
+                    <p id="bio-left" class="bio-text"></p>
+                    <div class="vote-overlay">TAP TO VOTE</div>
+                </div>
+
+                <div class="vs-circle">VS</div>
+
+                <div class="card" id="card-right" onclick="handleVote('right')">
+                    <div class="img-container">
+                        <img id="img-right" src="" alt="Profile Right">
+                    </div>
+                    <h2 id="name-right">Name</h2>
+                    <p id="bio-right" class="bio-text"></p>
+                    <div class="vote-overlay">TAP TO VOTE</div>
+                </div>
+            </div>
+            <p class="hint">Use ⬅️ and ➡️ arrow keys to vote fast!</p>
+        </main>
+
+        <section id="add-profile-section" class="section panel" style="display: none;">
+            <h2>Registration</h2>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="newName" placeholder="e.g. John Doe">
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <select id="newGender">
+                    <option value="male">Boy</option>
+                    <option value="female">Girl</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Short Bio / Catchphrase</label>
+                <input type="text" id="newBio" placeholder="e.g. Always playing to win!">
+            </div>
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="text" id="newImage" placeholder="Paste image link here...">
+            </div>
+            <button onclick="addProfile()" class="submit-btn">Add to Database</button>
+            <p id="add-message"></p>
+        </section>
+
+        <section id="leaderboard" class="section panel" style="display: none;">
+            <div class="leaderboard-container">
+                <div class="leaderboard-column">
+                    <h2>Top 10 Boys</h2>
+                    <div class="leaderboard-header">
+                        <span>Rank</span><span>Name</span><span>Elo</span>
+                    </div>
+                    <div id="ranking-list-male"></div>
+                    <button onclick="toggleShowAll('male')" id="btn-male" class="show-more-btn">Show All</button>
+                </div>
+
+                <div class="leaderboard-column">
+                    <h2>Top 10 Girls</h2>
+                    <div class="leaderboard-header">
+                        <span>Rank</span><span>Name</span><span>Elo</span>
+                    </div>
+                    <div id="ranking-list-female"></div>
+                    <button onclick="toggleShowAll('female')" id="btn-female" class="show-more-btn">Show All</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="profileModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div id="modal-details">
+                    </div>
+                <hr>
+                <button id="delete-btn" class="delete-btn">Delete Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+</body>
+</html>
