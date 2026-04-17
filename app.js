@@ -244,47 +244,54 @@ document.addEventListener('keydown', (e) => {
 // Run startup tasks
 initApp();
 
-// --- TOUCH & SWIPE SUPPORT FOR MOBILE ---
+// --- ORIENTATION & SWIPE LOGIC ---
+
+// This function hides the welcome overlay and sets the filter
+window.setInitialOrientation = function(val) {
+    currentFilter = val;
+    document.getElementById('genderFilter').value = val;
+    document.getElementById('orientation-overlay').style.display = 'none';
+    refreshArena();
+};
 
 let touchStartX = 0;
-let touchEndX = 0;
-const SWIPE_THRESHOLD = 50; // How far they have to swipe to trigger a vote
+let touchStartY = 0;
 
-const arenaContainer = document.getElementById('arena');
-
-// Listen for the start of the touch
-arenaContainer.addEventListener('touchstart', (e) => {
+// Listen to the whole document so the user can swipe anywhere
+document.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
 }, { passive: true });
 
-// Listen for the end of the touch
-arenaContainer.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-}, { passive: true });
+document.addEventListener('touchend', (e) => {
+    const touchEndX = e.changedTouches[0].screenX;
+    const touchEndY = e.changedTouches[0].screenY;
+    
+    const diffX = touchEndX - touchStartX;
+    const diffY = touchEndY - touchStartY;
 
-function handleSwipe() {
-    // Make sure we are actually on the voting screen
-    if (arenaContainer.style.display === 'none' || arenaContainer.style.display === '') return;
-
-    const distance = touchEndX - touchStartX;
-
-    if (distance < -SWIPE_THRESHOLD) {
-        // Swiped Left - Vote for Left
-        handleVote('left');
-        showSwipeFeedback('left');
-    } else if (distance > SWIPE_THRESHOLD) {
-        // Swiped Right - Vote for Right
-        handleVote('right');
-        showSwipeFeedback('right');
+    // Check if the movement was mostly horizontal and long enough (70px)
+    if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 70) {
+        // Only trigger if we are currently looking at the voting arena
+        const arena = document.getElementById('arena');
+        if (arena.style.display !== 'none' && arena.style.display !== '') {
+            if (diffX < 0) {
+                handleVote('left'); // Swiped Left
+                triggerVisualFeedback('left');
+            } else {
+                handleVote('right'); // Swiped Right
+                triggerVisualFeedback('right');
+            }
+        }
     }
-}
+}, { passive: true });
 
-// Optional: Adds a tiny visual flash to the card you swiped on
-function showSwipeFeedback(side) {
+// Adds a quick "pop" effect to the card when swiped
+function triggerVisualFeedback(side) {
     const card = document.getElementById(`card-${side}`);
-    if(card) {
-        card.style.transform = "scale(0.95)";
-        setTimeout(() => { card.style.transform = ""; }, 150);
+    if (card) {
+        card.style.transition = "transform 0.1s";
+        card.style.transform = "scale(1.05)";
+        setTimeout(() => card.style.transform = "scale(1)", 100);
     }
 }
