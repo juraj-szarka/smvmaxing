@@ -10,15 +10,20 @@
 
     <nav class="navbar">
         <div class="logo">Ranker<span>App</span></div>
+        
+        <div class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">
+            ☰
+        </div>
+
         <div class="nav-links">
             <select id="genderFilter" onchange="changeCategory(this.value)" class="category-select">
                 <option value="all">Everyone</option>
                 <option value="male">Boys Only</option>
                 <option value="female">Girls Only</option>
             </select>
-            <button onclick="showSection('arena')" class="nav-btn">Vote</button>
-            <button onclick="showSection('leaderboard')" class="nav-btn">Rankings</button>
-            <button onclick="showSection('add-profile-section')" class="nav-btn highlight">Add Person</button>
+            <button onclick="showSection('arena'); document.querySelector('.nav-links').classList.remove('active')" class="nav-btn">Vote</button>
+            <button onclick="showSection('leaderboard'); document.querySelector('.nav-links').classList.remove('active')" class="nav-btn">Rankings</button>
+            <button onclick="showSection('add-profile-section'); document.querySelector('.nav-links').classList.remove('active')" class="nav-btn highlight">Add Person</button>
         </div>
     </nav>
 
@@ -50,7 +55,7 @@
                     <div class="vote-overlay">TAP TO VOTE</div>
                 </div>
             </div>
-            <p class="hint">Use ⬅️ and ➡️ arrow keys to vote fast!</p>
+            <p class="hint">Tap a card, use ⬅️/➡️ arrows, or swipe left/right to vote!</p>
         </main>
 
         <section id="add-profile-section" class="section panel" style="display: none;">
@@ -103,8 +108,7 @@
         <div id="profileModal" class="modal">
             <div class="modal-content">
                 <span class="close" onclick="closeModal()">&times;</span>
-                <div id="modal-details">
-                    </div>
+                <div id="modal-details"></div>
                 <hr>
                 <button id="delete-btn" class="delete-btn">Delete Profile</button>
             </div>

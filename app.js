@@ -243,3 +243,48 @@ document.addEventListener('keydown', (e) => {
 
 // Run startup tasks
 initApp();
+
+// --- TOUCH & SWIPE SUPPORT FOR MOBILE ---
+
+let touchStartX = 0;
+let touchEndX = 0;
+const SWIPE_THRESHOLD = 50; // How far they have to swipe to trigger a vote
+
+const arenaContainer = document.getElementById('arena');
+
+// Listen for the start of the touch
+arenaContainer.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+// Listen for the end of the touch
+arenaContainer.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+}, { passive: true });
+
+function handleSwipe() {
+    // Make sure we are actually on the voting screen
+    if (arenaContainer.style.display === 'none' || arenaContainer.style.display === '') return;
+
+    const distance = touchEndX - touchStartX;
+
+    if (distance < -SWIPE_THRESHOLD) {
+        // Swiped Left - Vote for Left
+        handleVote('left');
+        showSwipeFeedback('left');
+    } else if (distance > SWIPE_THRESHOLD) {
+        // Swiped Right - Vote for Right
+        handleVote('right');
+        showSwipeFeedback('right');
+    }
+}
+
+// Optional: Adds a tiny visual flash to the card you swiped on
+function showSwipeFeedback(side) {
+    const card = document.getElementById(`card-${side}`);
+    if(card) {
+        card.style.transform = "scale(0.95)";
+        setTimeout(() => { card.style.transform = ""; }, 150);
+    }
+}
